@@ -12,11 +12,13 @@ public class Main {
         }
         for (int i = 0; i < n; i++) {
             swap(sb, i, n - 1);
+            permutations(sb, n - 1);
+            swap(sb, i, n - 1);  // Swap them back
         }
     }
 
     public static void main(String[] args) {
-        StringBuffer anagram = new StringBuffer();
+        StringBuffer anagram = new StringBuffer("abc");
         permutations(anagram, 3);
     }
 }
