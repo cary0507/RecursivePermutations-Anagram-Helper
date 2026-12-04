@@ -41,11 +41,26 @@ public class Main {
         }
     }
 
+    public static int binSearchString(String sb, ArrayList<String> dict, int left, int right) {
+        if (left <= right && left <= dict.size()) {
+            int mid = left + (right - left) / 2;
+            int delta = sb.compareToIgnoreCase(dict.get(mid));
+            if (delta > 0) {  // Right size
+                return binSearchString(sb, dict, mid + 1, right);
+            }
+            if (delta < 0) {  // Left side
+                return binSearchString(sb, dict, left, mid - 1);
+            }
+            return mid;
+        }
+        return -1;
+    }
+
     public static void verifyWords(ArrayList<String> allArrangements, ArrayList<String> existWords,
                                    ArrayList<String> matchedWords) {
-        for (String arrangement : allArrangements) {
-            if (existWords.contains(arrangement)) {
-                matchedWords.add(arrangement);
+        for (String s : allArrangements) {
+            if (binSearchString(s, existWords, 0, existWords.size()) != -1) {
+                matchedWords.add(s);
             }
         }
     }
